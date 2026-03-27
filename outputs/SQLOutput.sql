@@ -55,4 +55,7 @@ FROM
 WHERE
 	RehireDate IS NOT NULL AND
 	TerminationDate IS NOT NULL
-GROUP BY EmployeeCode
+GROUP BY 
+	EmployeeCode
+HAVING
+	SUM(DATEDIFF(DAY, RehireDate,TerminationDate)) > 0
